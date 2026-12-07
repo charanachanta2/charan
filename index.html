@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charan’s Apps · Download for Windows</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--fg:#0e0e10;--mute:#6b6b76;--line:#0e0e10;--dot:#c9c9d1;--hot:#2563eb;--card:#ffffff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0d;--fg:#f4f4f6;--mute:#9a9aa6;--line:#f4f4f6;--dot:#3a3a44;--hot:#60a5fa;--card:#0b0b0d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0d;--fg:#f4f4f6;--mute:#9a9aa6;--line:#f4f4f6;--dot:#3a3a44;--hot:#60a5fa;--card:#0b0b0d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+#dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid color-mix(in srgb,var(--line) 12%,transparent)}
+.logo{font-weight:700;letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--fg);color:var(--bg);font-style:normal;font-size:13px}
+nav a{color:var(--mute);text-decoration:none;margin-left:20px;font-size:14px}
+#theme{margin-left:20px;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font-size:17px;cursor:pointer;box-shadow:2px 2px 0 var(--line);vertical-align:middle;transition:transform .12s,box-shadow .12s}
+#theme:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--line)}nav a:hover{color:var(--fg)}
+header{min-height:84vh;display:grid;place-items:center;text-align:center;padding:6vh 5vw}
+.pill{display:inline-block;border:1.5px solid var(--line);background:var(--bg);padding:6px 14px;border-radius:99px;font-size:13px}
+h1{font-size:clamp(2.8rem,9.5vw,7.5rem);line-height:.93;letter-spacing:-.055em;margin:24px 0}
+mark{background:var(--hot);color:#fff;padding:0 .12em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.glitch{cursor:pointer;display:inline-block;border-bottom:.07em solid var(--hot)}
+.glitch:hover{animation:shake .3s steps(2) 2}
+@keyframes shake{25%{transform:translate(-4px,2px) skew(-4deg)}75%{transform:translate(4px,-2px) skew(4deg)}}
+header p{max-width:600px;margin:0 auto 30px;color:var(--mute);font-size:1.15rem}
+.hint{font-size:13px;color:var(--mute);margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font:600 15px 'Space Grotesk',sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--fg);background:var(--bg);box-shadow:4px 4px 0 var(--line);transition:transform .12s,box-shadow .12s;cursor:pointer;margin:4px}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn.main{background:var(--hot);color:#fff}
+.marq{overflow:hidden;border-block:1.5px solid var(--line);padding:14px 0;background:var(--fg);color:var(--bg)}
+.track{display:flex;gap:48px;width:max-content;animation:m 28s linear infinite;font-size:1.2rem;font-weight:600}
+.track span{white-space:nowrap}@keyframes m{to{transform:translateX(-50%)}}
+section{padding:12vh 5vw}
+h2{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.045em;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px}
+.card{border:1.5px solid var(--line);background:var(--card);border-radius:24px;padding:32px;box-shadow:8px 8px 0 var(--c);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--c)}
+.ico{width:80px;height:80px;border-radius:22px;display:grid;place-items:center;font-size:40px;background:var(--c);border:1.5px solid var(--line);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-5deg)}}
+.card h3{font-size:1.9rem;margin:22px 0 6px;letter-spacing:-.03em}
+.card p{color:var(--mute);margin:0 0 18px}
+.card p b{color:var(--fg)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tags span{font-size:12px;border:1.5px solid var(--line);padding:4px 12px;border-radius:99px}
+.sub2{font-size:12px;color:var(--mute);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{border:1.5px dashed var(--line);background:var(--bg);border-radius:18px;padding:24px}
+.step b{font-size:2.4rem;display:block;color:var(--hot)}
+.step p{color:var(--mute);margin:6px 0 0}
+footer{text-align:center;padding:50px 5vw 70px;color:var(--mute);font-size:14px;border-top:1.5px solid var(--line);background:var(--bg)}
+footer a{color:var(--fg)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="dots"></canvas>
+
+<nav>
+  <div class="logo"><i>CA</i> Charan’s Apps</div>
+  <div><a href="#apps">Apps</a><a href="#how">Install</a><a href="mailto:charanachanta2@gmail.com">Contact</a><button id="theme" aria-label="Toggle light or dark mode" title="Toggle light / dark">🌙</button></div>
+</nav>
+
+<main>
+<header>
+  <div>
+    <span class="pill">🛒 Published on the Microsoft Store</span>
+    <h1>Apps that <mark>hit different.</mark><br>Built by <span class="glitch" id="g">one dev.</span></h1>
+    <p>Two Windows apps, designed, built and shipped solo. Grab them from the Store or download the installer straight from here.</p>
+    <a class="btn main" href="#apps">Download now ↓</a>
+    <a class="btn" href="https://charanachanta2.github.io" target="_blank" rel="noopener">Meet the dev ↗</a>
+    <div class="hint">Psst. Move your cursor over the dots. Click to make waves.</div>
+  </div>
+</header>
+
+<div class="marq"><div class="track" id="track"></div></div>
+
+<section id="apps">
+  <h2>Pick your weapon.</h2>
+  <p class="sub">Both are free to install.</p>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="how">
+  <h2>Install in 3 moves.</h2>
+  <p class="sub">No account needed for the direct installer.</p>
+  <div class="steps">
+    <div class="step reveal"><b>01</b>Click <i>Visit website</i> on the app you want.</div>
+    <div class="step reveal"><b>02</b>Download the installer there, or get the app from the Microsoft Store.</div>
+    <div class="step reveal"><b>03</b>Stuck on something? Use the support form at the bottom of the app’s page.</div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Charan Achanta · <a href="mailto:charanachanta2@gmail.com">charanachanta2@gmail.com</a> · <a href="https://github.com/charanachanta2" target="_blank" rel="noopener">GitHub ↗</a></footer>
+
+<script>
+/* ✏️ EDIT YOUR TWO APPS HERE */
+const APPS=[{"emoji": "💻", "icon": "", "name": "RYN", "tag": "Your code, terminal and AI assistants in one workspace.", "desc": "RYN is a desktop development environment with a fast Monaco-powered editor, a built-in terminal and live web preview.", "chips": ["Windows 10/11", "Free", "MCP"], "store": "https://apps.microsoft.com/detail/9njbhlvczzbt", "site": "https://charan-ryn.vercel.app", "c": "#93c5fd"}, {"emoji": "📝", "icon": "https://store-images.s-microsoft.com/image/apps.65149.13834668153419217.e318ab58-e1a8-4dfb-9d35-852739a6c06c.992df9c7-e856-4d60-ad88-8538b84d605d", "name": "Write IT", "tag": "Write without distractions. Everything stays on your PC.", "desc": "Write IT is a clean, focused desktop writing app that opens fast and stays out of your way.", "chips": ["Windows 10/11", "Free", "No account"], "store": "https://apps.microsoft.com/detail/9mwxz31b59td", "site": "https://charan-writeit.vercel.app", "c": "#fde047"}];
+document.getElementById('cards').innerHTML=APPS.map(a=>`<article class="card reveal" style="--c:${a.c}">
+<div class="ico">${a.icon?`<img src="${a.icon}" alt="" style="width:70%;height:70%;border-radius:12px">`:a.emoji}</div><h3>${a.name}</h3><p><b>${a.tag}</b><br>${a.desc}</p>
+<div class="tags">${a.chips.map(c=>`<span>${c}</span>`).join('')}</div>
+<a class="btn main" href="${a.site}">Visit website →</a><a class="btn" href="${a.store}" target="_blank" rel="noopener">Microsoft Store ↗</a>
+<div class="sub2">Details, screenshots, download &amp; support</div></article>`).join('');
+const items=[...APPS.map(a=>a.emoji+' '+a.name),'🪟 Windows','🛒 Microsoft Store','✨ Free','🔥 Built solo'];
+document.getElementById('track').innerHTML=[...items,...items,...items,...items].map(t=>`<span>${t}</span>`).join('');
+
+/* interactive dot grid */
+const cv=document.getElementById('dots'),ctx=cv.getContext('2d'),GAP=30,R=140;
+let W,H,dots=[],mx=-999,my=-999,waves=[],dpr=Math.min(devicePixelRatio||1,2);
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function build(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);dots=[];
+ for(let x=GAP/2;x<W;x+=GAP)for(let y=GAP/2;y<H;y+=GAP)dots.push({x,y,ox:0,oy:0})}
+addEventListener('resize',build);build();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+addEventListener('pointerdown',e=>waves.push({x:e.clientX,y:e.clientY,t:0}));
+document.addEventListener('pointerleave',()=>{mx=my=-999});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){
+ ctx.clearRect(0,0,W,H);const base=css('--dot'),hot=css('--hot');
+ waves.forEach(w=>w.t+=9);waves=waves.filter(w=>w.t<700);
+ for(const d of dots){
+  let tx=0,ty=0,s=1.6,near=0;
+  if(!still){
+   const dx=d.x-mx,dy=d.y-my,dist=Math.hypot(dx,dy);
+   if(dist<R){const f=1-dist/R;near=f;tx+=dx/(dist||1)*f*26;ty+=dy/(dist||1)*f*26;s+=f*3.4}
+   for(const w of waves){const wd=Math.hypot(d.x-w.x,d.y-w.y),dd=wd-w.t;
+    if(Math.abs(dd)<50){const f=1-Math.abs(dd)/50,k=f*(1-w.t/700)*22;tx+=(d.x-w.x)/(wd||1)*k;ty+=(d.y-w.y)/(wd||1)*k;s+=f*2;near=Math.max(near,f*.8)}}
+  }
+  d.ox+=(tx-d.ox)*.18;d.oy+=(ty-d.oy)*.18;
+  ctx.beginPath();ctx.fillStyle=near>.05?hot:base;ctx.globalAlpha=near>.05?.4+near*.6:1;
+  ctx.arc(d.x+d.ox,d.y+d.oy,s,0,6.283);ctx.fill();
+ }
+ ctx.globalAlpha=1;requestAnimationFrame(draw)}
+draw();
+
+/* light / dark toggle */
+const tb=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme:dark)');
+function curTheme(){return document.documentElement.dataset.theme||(mq.matches?'dark':'light')}
+function setTheme(t,save){document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';if(save){try{localStorage.setItem('theme',t)}catch(e){}}}
+let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
+setTheme(saved==='dark'||saved==='light'?saved:curTheme(),false);
+tb.onclick=()=>setTheme(curTheme()==='dark'?'light':'dark',true);
+
+/* scroll reveal + word swap */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const g=document.getElementById('g'),words=['one dev.','late nights.','pure caffeine.','Charan.'];let i=0;
+g.onclick=()=>{i=(i+1)%words.length;g.textContent=words[i]};
+</script>
+</body>
+</html>
